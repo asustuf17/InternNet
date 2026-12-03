@@ -48,7 +48,7 @@ app.add_middleware(
     secret_key=SECRET_KEY,
     session_cookie="internnet_session",
     max_age=SESSION_MAX_AGE,
-    same_site="lax",
+    same_site="none" if COOKIE_SECURE else "lax",
     https_only=COOKIE_SECURE,
 )
 
